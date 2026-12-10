@@ -1,17 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts } from '../../lib/wordpress';
+import { getAllPosts } from '../../lib/posts';
 
-let posts = [];
-let error = null;
-
-try {
-  posts = await getPosts({ perPage: 20 });
-} catch (e) {
-  error = e instanceof Error ? e.message : 'Failed to fetch posts';
-  console.error('Error fetching posts:', e);
-}
+const { posts, error: wpError } = await getAllPosts(20);
+// Only show the error box when nothing at all could be loaded.
+const error = posts.length === 0 ? wpError : null;
 ---
 
 <BaseLayout title="Blog" description="All blog posts about software engineering, AI, and startup lessons.">
