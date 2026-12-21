@@ -1,9 +1,10 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { formatDate, getFeaturedImageUrl, getAuthor, getPostCategories, getExcerptText, processContent, type WPPost } from '../lib/wordpress';
+import type { Post } from '../lib/posts';
 
 interface Props {
-  post: WPPost;
+  post: Post;
 }
 
 const { post } = Astro.props;
@@ -11,7 +12,8 @@ const featuredImage = getFeaturedImageUrl(post);
 const author = getAuthor(post);
 const categories = getPostCategories(post);
 const description = getExcerptText(post.excerpt.rendered);
-const content = processContent(post.content.rendered);
+// Markdown posts are already HTML from marked; WordPress posts may hold raw Markdown.
+const content = post.source === 'markdown' ? post.content.rendered : processContent(post.content.rendered);
 ---
 
 <BaseLayout title={post.title.rendered} description={description} image={featuredImage || undefined}>

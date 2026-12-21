@@ -1,9 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getPosts, getExcerptText } from '../lib/wordpress';
+import { getExcerptText } from '../lib/wordpress';
+import { getAllPosts } from '../lib/posts';
 
 export async function GET(context: APIContext) {
-  const posts = await getPosts({ perPage: 20 });
+  const { posts } = await getAllPosts(20);
 
   return rss({
     title: 'devbanhmi',

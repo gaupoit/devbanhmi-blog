@@ -1,6 +1,6 @@
 ---
 import PostLayout from '../../layouts/PostLayout.astro';
-import { getPostBySlug, getAllPostSlugs } from '../../lib/wordpress';
+import { getPostBySlug, getAllPostSlugs } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const slugs = await getAllPostSlugs();
